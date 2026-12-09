@@ -31,14 +31,14 @@ def main():
         dq_row_count = 0
 
     # Skip the report if no data found. 
-    # This might happen in debug mode or error in reading task vale 
+    # This might happen in debug mode or error in reading task value 
     if dq_row_count == 0:
         print(f"No data found for {run_date}. Report skipped.")
         return        
 
     # Generate the report
     print(f"Generating report for run_date={run_date}")
-    table = "dev.dbx_course.gold_daily_revenue"  
+    table = "dbx_aws.default.gold_daily_revenue"  
 
     df = spark.table(table).filter(f"order_date = '{run_date}'")
     total = df.agg({"total_revenue": "sum"}).collect()[0][0]
